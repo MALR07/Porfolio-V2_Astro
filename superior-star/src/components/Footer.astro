@@ -1,0 +1,17 @@
+---
+import { t } from "../i18n/translations.js";
+import { SITE } from "../data/site.js";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="foot mono">
+  <span>© {year} {SITE.name} · <span data-i18n="footer.rights">{t("footer.rights")}</span></span>
+  <nav aria-label={t("footer.links")} data-i18n-aria="footer.links">
+    <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href={SITE.cv} target="_blank" rel="noopener" data-i18n="footer.cv">{t("footer.cv")}</a>
+    <a href={`mailto:${SITE.email}`} data-i18n="footer.email">{t("footer.email")}</a>
+  </nav>
+  <span data-i18n="footer.built">{t("footer.built")}</span>
+</footer>

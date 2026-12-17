@@ -1,0 +1,16 @@
+# Documentos de trabajo (solo locales)
+CLAUDE.md
+PLAN-REDISENO.md
+.claude/
+
+# Maqueta de referencia del rediseño
+maqueta/
+
+# Por si se compila desde la raíz
+node_modules/
+dist/
+.astro/
+.netlify/
+.env
+.env.production
+.DS_Store

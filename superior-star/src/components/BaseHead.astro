@@ -1,0 +1,75 @@
+---
+// <head> común: SEO, Open Graph, fuentes y estado inicial (tema, arranque) sin parpadeo.
+import "../styles/malr.css";
+import { ALWAYS_ANIMATE, BOOT_MODE } from "../data/site.js";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string; // ruta dentro de /public
+}
+
+const { title, description, image = "/cap1.png" } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL(image, Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+
+<!-- Estado inicial ANTES de pintar: tema, "hay JS", reducir movimiento y arranque.
+     Si el JS principal no llega a arrancar, a los 4 s se quita el arranque (nunca bloquea). -->
+<script is:inline define:vars={{ alwaysAnimate: ALWAYS_ANIMATE, bootMode: BOOT_MODE }}>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    try {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : true;
+      root.setAttribute("data-theme", dark ? "dark" : "light");
+      root.classList.toggle("dark-theme", dark);
+    } catch (e) {}
+    var reduce = !alwaysAnimate && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) root.classList.add("reduce-motion");
+    root.classList.add("pre-intro");
+    if (bootMode !== "off") root.classList.add("booting", "boot-hide");
+    // Red de seguridad: si el script principal no llega a cargar, se muestra la web tal cual
+    setTimeout(function () {
+      if (!window.__malrApp) root.classList.remove("js", "booting", "boot-hide", "pre-intro");
+    }, 4000);
+  })();
+</script>
+
+<meta name="theme-color" content="#07090d" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta name="generator" content={Astro.generator} />
+<link rel="canonical" href={canonicalURL} />
+
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<meta name="author" content="Miguel Ángel Ledesma Rodríguez" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageURL} />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageURL} />
+
+<!-- Fuentes (libres): Chakra Petch (títulos), Inter (texto), JetBrains Mono (etiquetas) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />

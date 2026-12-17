@@ -1,0 +1,34 @@
+---
+// Celda de tecnología con icono. Si interactive y algún proyecto la usa, es un botón que filtra el inventario.
+import { TECH } from "../data/tech.js";
+import { PROJECTS } from "../data/projects.js";
+import { t } from "../i18n/translations.js";
+
+interface Props {
+  id: string;
+  interactive?: boolean;
+}
+
+const { id, interactive = false } = Astro.props;
+const tech = TECH[id];
+if (!tech) console.warn(`[TechCell] Tecnología desconocida: "${id}". Añádela en src/data/tech.js`);
+const label = tech?.label ?? id;
+const uses = PROJECTS.filter((p) => p.tech.includes(id)).length;
+const isButton = interactive && uses > 0;
+const Tag = isButton ? "button" : "div";
+const src = tech?.remote ?? tech?.img;
+---
+
+<Tag
+  class="tcell"
+  type={isButton ? "button" : undefined}
+  data-tech={isButton ? id : undefined}
+  data-uses={isButton ? uses : undefined}
+  data-cursor={isButton ? t("cursor.filter", "es", { n: uses }) : undefined}
+  aria-label={isButton ? `${label} (${uses})` : undefined}
+>
+  {tech?.devicon && <i class={tech.devicon} aria-hidden="true"></i>}
+  {!tech?.devicon && src && <img src={src} alt="" class={tech?.inv ? "inv" : undefined} loading="lazy" width="30" height="30" />}
+  <span>{label}</span>
+  {isButton && <b class="cnt mono">×{uses}</b>}
+</Tag>

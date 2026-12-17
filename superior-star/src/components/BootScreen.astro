@@ -1,0 +1,45 @@
+---
+// Pantalla de arranque. La anima scripts/boot.js. Emblema ORIGINAL.
+import { t } from "../i18n/translations.js";
+---
+
+<div id="boot" class="boot" role="dialog" aria-modal="true" aria-label={t("boot.label")} data-i18n-aria="boot.label">
+  <span class="bf bf-tl"></span><span class="bf bf-tr"></span><span class="bf bf-bl"></span><span class="bf bf-br"></span>
+  <pre class="boot-side left mono" id="sideL" aria-hidden="true"></pre>
+  <pre class="boot-side right mono" id="sideR" aria-hidden="true"></pre>
+  <div class="boot-inner">
+    <div class="emb-wrap">
+      <span class="shock"></span><span class="shock s2"></span>
+      <svg class="boot-emblem" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="draw" pathLength="1" cx="100" cy="100" r="97" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1"></circle>
+        <g class="r1">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="1.5 5"></circle>
+          <path d="M100 6v10M100 184v10M6 100h10M184 100h10" stroke="#c6ff3d" stroke-width="2.4"></path>
+          <circle cx="100" cy="12" r="3" fill="#c6ff3d"></circle>
+        </g>
+        <g class="r2"><circle cx="100" cy="100" r="76" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1" stroke-dasharray="70 12 6 12"></circle></g>
+        <path class="draw emb-hex" style="--d:.3s" pathLength="1" d="M100 38 L153.7 69 L153.7 131 L100 162 L46.3 131 L46.3 69 Z" fill="none" stroke="#fff" stroke-width="1.6"></path>
+        <path class="draw" style="--d:.8s" pathLength="1" d="M66 118 H134" stroke="#c6ff3d" stroke-width="2.5"></path>
+        <text class="emb-sub" x="100" y="80" text-anchor="middle">SYS//07</text>
+        <text class="emb-text" id="embText" x="100" y="108" text-anchor="middle">MALR</text>
+        <text class="emb-sub" x="100" y="136" text-anchor="middle">OS v2.0</text>
+      </svg>
+    </div>
+    <div class="boot-text">
+      <p class="boot-sys mono" id="bootSys" data-i18n="boot.sys">{t("boot.sys")}</p>
+      <p class="boot-title" id="bootTitle">MIGUEL ÁNGEL LEDESMA</p>
+      <div class="boot-meter">
+        <span class="boot-pct" id="bootPct">000</span><span class="mono">%</span>
+        <div class="boot-bar"><span id="bootBar"></span></div>
+      </div>
+      <ul class="boot-log" id="bootLog" aria-live="polite"></ul>
+      <p class="boot-press">
+        <span class="press-key" data-i18n="boot.press">{t("boot.press")}</span>
+        <span class="press-touch" data-i18n="boot.pressTouch">{t("boot.pressTouch")}</span>
+      </p>
+      <p class="boot-hint mono" id="bootHint" data-i18n="boot.hint">{t("boot.hint")}</p>
+    </div>
+  </div>
+  <div class="boot-flash"></div>
+  <button type="button" class="boot-skip mono" id="bootSkip" data-i18n="boot.skip">{t("boot.skip")}</button>
+</div>

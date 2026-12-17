@@ -1,0 +1,245 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import BootScreen from "../components/BootScreen.astro";
+import Hud from "../components/Hud.astro";
+import TechCell from "../components/TechCell.astro";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../data/site.js";
+import { EXPERIENCE } from "../data/experience.js";
+import { PROJECTS, CATS, DEFAULT_COVER } from "../data/projects.js";
+import { SKILL_GROUPS } from "../data/skills.js";
+import { TECH } from "../data/tech.js";
+import { t, tr, DEFAULT_LANG } from "../i18n/translations.js";
+
+// Barra de color de la casilla (varias categorías = franjas)
+function catBar(p: any) {
+  const cs = p.cats.filter((c: string) => (CATS as any)[c]).map((c: string) => (CATS as any)[c].color);
+  if (cs.length < 2) return cs[0] ?? "#8b5cf6";
+  return `linear-gradient(90deg, ${cs.map((c: string, i: number) => `${c} ${(i / cs.length) * 100}% ${((i + 1) / cs.length) * 100}%`).join(", ")})`;
+}
+const techCount = new Set(SKILL_GROUPS.flatMap((g) => g.items)).size;
+const img = (path: string | null) => (path ? encodeURI(path) : "");
+---
+
+<!doctype html>
+<html lang={DEFAULT_LANG}>
+  <head>
+    <BaseHead title={t("meta.title")} description={t("meta.description")} />
+  </head>
+  <body>
+    <a href="#inicio" class="skip-link" data-i18n="ui.skip">{t("ui.skip")}</a>
+    <BootScreen />
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span class="c-ring"></span><span class="c-dot"></span><span class="c-label mono"></span></div>
+
+    <Hud />
+
+    <main>
+      <!-- ================= PORTADA ================= -->
+      <section id="inicio" class="section hero">
+        <div class="hero-grid">
+          <div class="portrait-wrap intro" style="--d:.05s">
+            <div class="portrait corners tilt" id="portrait">
+              <img src={SITE.portrait} alt="Miguel Ángel Ledesma" width="380" height="475" />
+              <span class="scan"></span>
+              <span class="glare"></span>
+              <span class="portrait-tag mono" data-i18n="hero.tag">{t("hero.tag")}</span>
+            </div>
+          </div>
+          <div>
+            <p class="hero-label mono intro" style="--d:.15s" data-scr data-i18n="hero.label">{t("hero.label")}</p>
+            <h1 class="hero-name intro" style="--d:.25s"><span data-scr>Miguel Ángel</span><br /><span class="accent" data-scr>Ledesma</span></h1>
+            <div class="chips intro" style="--d:.35s">
+              <span class="chip chip-purple">FULL-STACK</span>
+              <span class="chip chip-acid">RPA</span>
+              <span class="chip chip-cyan" data-i18n="cats.ia">{t("cats.ia")}</span>
+            </div>
+            <p class="hero-sub intro" style="--d:.45s" data-i18n="hero.sub">{t("hero.sub")}</p>
+            <dl class="stats intro" style="--d:.55s">
+              <div class="stat"><dt class="mono" data-i18n="hero.statProjects">{t("hero.statProjects")}</dt><dd data-count={PROJECTS.length}>{PROJECTS.length}</dd></div>
+              <div class="stat"><dt class="mono" data-i18n="hero.statTech">{t("hero.statTech")}</dt><dd data-count={techCount}>{techCount}</dd></div>
+              <div class="stat"><dt class="mono" data-i18n="hero.statLangs">{t("hero.statLangs")}</dt><dd data-count="2">2</dd></div>
+              <div class="stat"><dt class="mono" data-i18n="hero.statSince">{t("hero.statSince")}</dt><dd data-count={SITE.since}>{SITE.since}</dd></div>
+            </dl>
+            <div class="actions intro" style="--d:.65s">
+              <a href="#proyectos" class="btn btn-primary magnet" data-i18n="hero.inventory">{t("hero.inventory")}</a>
+              <a href={SITE.cv} class="btn magnet" target="_blank" rel="noopener" data-cursor-key="cursor.download">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+                <span data-i18n="hero.cv">{t("hero.cv")}</span>
+              </a>
+              <a href={SITE.github} class="btn magnet" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={SITE.linkedin} class="btn magnet" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href={`mailto:${SITE.email}`} class="btn magnet" data-cursor-key="cursor.write" title={SITE.email}><span data-i18n="hero.contact">{t("hero.contact")}</span></a>
+            </div>
+            <p class="coords mono intro" style="--d:.75s"><span data-i18n="hero.coords">{t("hero.coords")}</span> <span class="ok" data-i18n="hero.available">{t("hero.available")}</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXPERIENCIA ================= -->
+      <section id="experiencia" class="section">
+        <div class="sec-head reveal">
+          <span class="sec-idx mono">02</span>
+          <h2 class="glitch" data-text={t("experience.title")} data-i18n="experience.title">{t("experience.title")}</h2>
+          <span class="sec-line"></span>
+          <span class="sec-meta mono"><span data-i18n="experience.meta">{t("experience.meta")}</span> · {EXPERIENCE.length} <span data-i18n="experience.entries">{t("experience.entries")}</span></span>
+        </div>
+        <div class="missions" id="missions">
+          {(EXPERIENCE as any[]).map((m, i) => (
+            <article class:list={["mission corners reveal", { "is-placeholder": m.placeholder, "is-open": i === 0 }]} style={`--d:${(i * 0.1).toFixed(1)}s`}>
+              <span class="m-node" aria-hidden="true"></span>
+              <button type="button" class="m-head" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`m-body-${i}`}>
+                <span class="m-code mono">
+                  {m.code} // <span data-i18n={`xp.${m.code}.period`}>{t(`xp.${m.code}.period`)}</span>
+                  {m.placeholder && <span class="ph-tag" data-i18n="experience.template">{t("experience.template")}</span>}
+                </span>
+                <span class="m-title" data-i18n={`xp.${m.code}.role`}>{t(`xp.${m.code}.role`)}</span>
+                <span class="m-org" data-i18n={`xp.${m.code}.org`}>{t(`xp.${m.code}.org`)}</span>
+                <span class="m-status mono"><span class="dot"></span><span data-i18n={`xp.${m.code}.status`}>{t(`xp.${m.code}.status`)}</span></span>
+                <span class="m-toggle" aria-hidden="true"></span>
+              </button>
+              <div class="m-body" id={`m-body-${i}`}>
+                <div class="m-inner">
+                  <p class="m-desc" data-i18n={`xp.${m.code}.desc`}>{t(`xp.${m.code}.desc`)}</p>
+                  <ul class="points">
+                    {(tr(m.tasks, DEFAULT_LANG) || []).map((task: string, k: number) => (
+                      <li data-i18n={`xp.${m.code}.tasks.${k}`}>{task}</li>
+                    ))}
+                  </ul>
+                  {m.tech?.length ? (
+                    <div class="m-tech">{m.tech.map((id: string) => <span>{(TECH as any)[id]?.label ?? id}</span>)}</div>
+                  ) : m.placeholder ? (
+                    <div class="m-tech"><span data-i18n="experience.techPh">{t("experience.techPh")}</span></div>
+                  ) : (
+                    <div class="m-gap"></div>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- ================= PROYECTOS ================= -->
+      <section id="proyectos" class="section">
+        <div class="sec-head reveal">
+          <span class="sec-idx mono">03</span>
+          <h2 class="glitch" data-text={t("projects.title")} data-i18n="projects.title">{t("projects.title")}</h2>
+          <span class="sec-line"></span>
+          <span class="sec-meta mono"><span data-i18n="projects.meta">{t("projects.meta")}</span> · <span id="invCount">{PROJECTS.length}/{PROJECTS.length}</span></span>
+        </div>
+        <div class="filters reveal" role="group" aria-label={t("projects.filters")} data-i18n-aria="projects.filters">
+          <button type="button" class="filter is-active" data-filter="all" data-i18n="projects.all">{t("projects.all")}</button>
+          {Object.keys(CATS).map((c) => <button type="button" class="filter" data-filter={c} data-i18n={`cats.${c}`}>{t(`cats.${c}`)}</button>)}
+          <button type="button" class="filter filter-tech" id="techChip" hidden></button>
+        </div>
+        <div class="inventory reveal" id="inventory">
+          {(PROJECTS as any[]).map((p, i) =>
+            p.placeholder ? (
+              <button type="button" class="slot slot--empty" data-index={i} style={`--d:${(i * 0.06).toFixed(2)}s;--cat:var(--line-strong)`} data-cursor-key="cursor.slot" aria-label={t("projects.slotAria")} data-i18n-aria="projects.slotAria">
+                <span class="slot-plus" aria-hidden="true">+</span>
+                <span class="slot-code mono">{p.id}</span>
+                <span class="slot-name" data-i18n={`pj.${p.id}.name`}>{t(`pj.${p.id}.name`)}</span>
+                <span class="glare"></span>
+              </button>
+            ) : (
+              <button type="button" class="slot" data-index={i} style={`--d:${(i * 0.06).toFixed(2)}s;--cat:${(CATS as any)[p.cats[0]]?.color};--bar:${catBar(p)}`} data-cursor-key="cursor.inspect">
+                <img src={img(p.image || DEFAULT_COVER)} alt="" loading="lazy" decoding="async" />
+                <span class="slot-shade"></span>
+                <span class="slot-code mono">{p.id}</span>
+                <span class="slot-cat">
+                  {p.cats.filter((c: string) => (CATS as any)[c]).map((c: string) => <span class="mono" style={`background:${(CATS as any)[c].color};color:${(CATS as any)[c].on}`} data-i18n={`cats.${c}`}>{t(`cats.${c}`)}</span>)}
+                </span>
+                <span class="slot-name" data-i18n={`pj.${p.id}.name`}>{t(`pj.${p.id}.name`)}</span>
+                <span class="sr-only" data-i18n={`pj.${p.id}.short`}>{t(`pj.${p.id}.short`)}</span>
+                <span class="glare"></span>
+              </button>
+            )
+          )}
+        </div>
+        <p class="inv-empty mono" id="invEmpty" hidden data-i18n="projects.empty">{t("projects.empty")}</p>
+      </section>
+
+      <!-- ================= TECNOLOGÍAS ================= -->
+      <section id="tecnologias" class="section">
+        <div class="sec-head reveal">
+          <span class="sec-idx mono">04</span>
+          <h2 class="glitch" data-text={t("skills.title")} data-i18n="skills.title">{t("skills.title")}</h2>
+          <span class="sec-line"></span>
+          <span class="sec-meta mono" data-i18n="skills.meta">{t("skills.meta")}</span>
+        </div>
+        <div class="skills" id="skills">
+          {SKILL_GROUPS.map((g, i) => (
+            <div class="skill-panel corners reveal" style={`--d:${(i * 0.1).toFixed(1)}s`}>
+              <span class="mono">{g.code} · {g.items.length} <span data-i18n="skills.modules">{t("skills.modules")}</span></span>
+              <h3 data-i18n={g.titleKey}>{t(g.titleKey)}</h3>
+              <div class="tech-grid">{g.items.map((id) => <TechCell id={id} interactive />)}</div>
+            </div>
+          ))}
+        </div>
+        <p class="skills-hint mono reveal" data-i18n="skills.hint">{t("skills.hint")}</p>
+      </section>
+
+      <!-- ================= SOBRE MÍ ================= -->
+      <section id="sobre-mi" class="section">
+        <div class="sec-head reveal">
+          <span class="sec-idx mono">05</span>
+          <h2 class="glitch" data-text={t("about.title")} data-i18n="about.title">{t("about.title")}</h2>
+          <span class="sec-line"></span>
+          <span class="sec-meta mono" data-i18n="about.meta">{t("about.meta")}</span>
+        </div>
+        <article class="dossier corners reveal">
+          <div class="dossier-photo corners">
+            <img src={SITE.aboutPhoto} alt="Miguel Ángel Ledesma" loading="lazy" decoding="async" />
+            <span class="stamp mono">MALR-07</span>
+          </div>
+          <div>
+            <dl class="fields mono">
+              <dt data-i18n="about.fName">{t("about.fName")}</dt><dd>{SITE.name}</dd>
+              <dt data-i18n="about.fRole">{t("about.fRole")}</dt><dd data-i18n="about.vRole">{t("about.vRole")}</dd>
+              <dt data-i18n="about.fBase">{t("about.fBase")}</dt><dd data-i18n="about.vBase">{t("about.vBase")}</dd>
+              <dt data-i18n="about.fStudies">{t("about.fStudies")}</dt><dd data-i18n="about.vStudies">{t("about.vStudies")}</dd>
+              <dt data-i18n="about.fLangs">{t("about.fLangs")}</dt><dd data-i18n="about.vLangs">{t("about.vLangs")}</dd>
+              <dt data-i18n="about.fStatus">{t("about.fStatus")}</dt><dd class="ok" data-i18n="about.vStatus">{t("about.vStatus")}</dd>
+            </dl>
+            <p data-i18n-html="about.p1" set:html={t("about.p1")} />
+            <p data-i18n-html="about.p2" set:html={t("about.p2")} />
+            <div class="actions">
+              <a href={SITE.cv} class="btn btn-primary magnet" target="_blank" rel="noopener" data-cursor-key="cursor.download"><span data-i18n="footer.cv">{t("footer.cv")}</span></a>
+              <a href={`mailto:${SITE.email}`} class="btn magnet" data-cursor-key="cursor.write"><span data-i18n="hero.contact">{t("hero.contact")}</span></a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <Footer />
+
+    <!-- Capas: ficha emergente, panel de inspección, visor y avisos (las rellena app.js) -->
+    <div class="tooltip" id="tooltip" aria-hidden="true"></div>
+    <div class="inspect-backdrop" id="inspectBackdrop" hidden></div>
+    <aside class="inspect" id="inspect" role="dialog" aria-modal="true" aria-labelledby="inspectTitle" hidden>
+      <div class="inspect-top">
+        <span class="inspect-code mono" id="inspectCode"></span>
+        <button type="button" class="close-btn mono" id="inspectClose" data-i18n="ui.close">{t("ui.close")}</button>
+      </div>
+      <div class="stagger" id="inspectBody"></div>
+    </aside>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label={t("inspect.lightbox")} data-i18n-aria="inspect.lightbox" hidden>
+      <div class="lb-media" id="lbMedia"></div>
+      <button type="button" class="lb-close mono" id="lbClose" data-i18n="ui.close">{t("ui.close")}</button>
+      <button type="button" class="lb-nav prev" id="lbPrev" aria-label={t("ui.prev")} data-i18n-aria="ui.prev">‹</button>
+      <button type="button" class="lb-nav next" id="lbNext" aria-label={t("ui.next")} data-i18n-aria="ui.next">›</button>
+      <span class="lb-count mono" id="lbCount"></span>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <div><strong id="toastTitle"></strong><p id="toastText"></p></div>
+      <button type="button" id="toastAction" hidden></button>
+    </div>
+
+    <script>
+      import "../scripts/app.js";
+    </script>
+  </body>
+</html>

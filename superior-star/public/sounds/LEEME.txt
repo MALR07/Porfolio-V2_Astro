@@ -1,0 +1,21 @@
+SONIDOS DE MALR//OS
+===================
+
+Pon aquí tus archivos de sonido con estos nombres (.mp3):
+
+  hover.mp3     pasar el ratón por botones y casillas
+  click.mp3     seleccionar
+  tab.mp3       cambiar de pestaña o filtro
+  tick.mp3      cada línea del arranque
+  open.mp3      abrir el panel de un proyecto
+  close.mp3     cerrarlo
+  ready.mp3     fin de la carga
+  confirm.mp3   pulsar una tecla en la pantalla de arranque
+  ambient.mp3   ambiente de la pantalla de carga (se repite en bucle)
+
+- Si falta alguno, suena el efecto sintetizado de serie (en la consola
+  verás un 404 de ese archivo: es normal y no afecta a nada).
+- Para usar otro nombre o formato (.ogg, .wav) o cambiar el volumen,
+  edita SOUND_FILES en src/data/site.js.
+- Recarga con Ctrl+F5 después de añadir archivos.
+- Usa solo sonidos sobre los que tengas derechos de uso: la web es pública.

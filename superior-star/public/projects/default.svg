@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <!-- Portada por defecto de MALR//OS (se usa cuando un proyecto no tiene imagen) -->
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <pattern id="s" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="4" height="8" fill="#ffffff" fill-opacity="0.025"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="#0b0e14"/>
+  <rect width="800" height="800" fill="url(#s)"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+
+  <!-- Retícula central -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2">
+    <circle cx="400" cy="360" r="190" stroke-dasharray="4 12"/>
+    <circle cx="400" cy="360" r="150" stroke-opacity="0.18"/>
+  </g>
+  <path d="M400 150v40M400 530v40M190 360h40M570 360h40" stroke="#c6ff3d" stroke-width="4"/>
+  <path d="M400 240 L504 300 L504 420 L400 480 L296 420 L296 300 Z" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <path d="M352 438H448" stroke="#c6ff3d" stroke-width="5"/>
+  <text x="400" y="384" text-anchor="middle" font-family="Chakra Petch, Arial, sans-serif" font-weight="700" font-size="64" letter-spacing="6" fill="#ffffff">MALR</text>
+  <text x="400" y="296" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="4" fill="#8b94a5">PRJ // ARCHIVE</text>
+
+  <!-- Esquinas -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2">
+    <path d="M40 90V40H90M710 40H760V90M760 710V760H710M90 760H40V710"/>
+  </g>
+
+  <!-- Franja de aviso y textos -->
+  <rect x="40" y="640" width="720" height="10" fill="url(#hz)"/>
+  <defs>
+    <pattern id="hz" width="20" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-45)">
+      <rect width="10" height="10" fill="#c6ff3d" fill-opacity="0.8"/>
+    </pattern>
+  </defs>
+  <text x="40" y="690" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="4" fill="#c6ff3d">NO SIGNAL</text>
+  <text x="760" y="690" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="4" fill="#8b94a5">IMG 0x00</text>
+  <text x="40" y="720" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="3" fill="#8b94a5" fill-opacity="0.7">MALR//OS · VISUAL PENDING</text>
+</svg>

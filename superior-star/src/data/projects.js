@@ -234,8 +234,8 @@ export const PROJECTS = [
     id: "PRJ-09",
     cats: ["web"], // categorías válidas: "web", "rpa", "ia"
     name: "Verbena Vice",
-    image: null, // sin foto → se usa la portada por defecto (DEFAULT_COVER)
-    gallery: [],
+    image: "/verbenavice.svg", // sin foto → se usa la portada por defecto (DEFAULT_COVER)
+    gallery: ["/verbenavice.svg"],
     live: "https://verbena-vice.netlify.app/",
     short: {
       es: "Web de presentación y preventa de la nueva camiseta de la Verbena de Bar Pepín 2027. Merchandising local.",

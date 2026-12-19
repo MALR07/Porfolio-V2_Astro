@@ -144,7 +144,7 @@ const img = (path: string | null) => (path ? encodeURI(path) : "");
                 <span class="glare"></span>
               </button>
             ) : (
-              <button type="button" class="slot" data-index={i} style={`--d:${(i * 0.06).toFixed(2)}s;--cat:${(CATS as any)[p.cats[0]]?.color};--bar:${catBar(p)}`} data-cursor-key="cursor.inspect">
+              <button type="button" class={p.fit === "contain" ? "slot slot--contain" : "slot"} data-index={i} style={`--d:${(i * 0.06).toFixed(2)}s;--cat:${(CATS as any)[p.cats[0]]?.color};--bar:${catBar(p)}`} data-cursor-key="cursor.inspect">
                 <img src={img(p.image || DEFAULT_COVER)} alt="" loading="lazy" decoding="async" />
                 <span class="slot-shade"></span>
                 <span class="slot-code mono">{p.id}</span>

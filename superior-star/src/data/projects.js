@@ -6,6 +6,7 @@
      normal si es igual en ambos, como los nombres propios).
    - cats    → categorías: "web", "rpa", "ia" (puedes poner varias).
    - image   → portada de la casilla (ruta dentro de public/).
+   - fit     → pon "contain" si la portada es un logo: se ve entera, sin recortar.
    - gallery → capturas y vídeos del panel. Pon todos los que quieras: salen
                miniaturas, flechas y visor a pantalla completa.
                · Imágenes: public/projects/<id>/1.webp, 2.png...
@@ -58,7 +59,7 @@ export const PROJECTS = [
       es: ["API REST con Node.js y Express, con autenticación JWT", "Modelo de datos en PostgreSQL para catálogo y reservas", "Interfaz responsive con React y Tailwind CSS", "Endpoints probados con Postman"],
       en: ["REST API with Node.js and Express, with JWT authentication", "PostgreSQL data model for menu and bookings", "Responsive interface with React and Tailwind CSS", "Endpoints tested with Postman"],
     },
-    tech: ["react", "node", "express", "typescript", "tailwind", "postgresql", "jwt", "postman"],
+    tech: ["react", "node", "express", "typescript", "tailwind", "postgresql", "neon", "jwt", "postman", "vscode", "copilot"],
     links: [
       ["page", "https://barpepin.netlify.app/"],
       ["demo", "https://docs.google.com/presentation/d/1VtAWp7XyQicqxx1la7BSJ67Tg-uL8LLQv1vqCUMIJnA/edit"],
@@ -175,7 +176,7 @@ export const PROJECTS = [
       es: ["Integración con la API externa RAWG", "Colección personal por usuario", "Autenticación con JWT", "Persistencia en PostgreSQL"],
       en: ["Integration with the external RAWG API", "Personal collection per user", "JWT authentication", "PostgreSQL persistence"],
     },
-    tech: ["react", "postgresql", "jwt", "html"],
+    tech: ["react", "postgresql", "neon", "jwt", "html", "vscode", "copilot"],
     links: [
       ["page", "https://evangeliongamers.netlify.app/"],
       ["code", "https://github.com/MALR07/Evangelion_of_Gamers"],
@@ -201,7 +202,7 @@ export const PROJECTS = [
       es: ["Búsqueda en todo el contenido", "Fichas localizadas por idioma", "Colecciones de objetos por lanzamiento", "Línea temporal de la saga"],
       en: ["Search across all content", "Localised pages per language", "Item collections by release", "Timeline of the saga"],
     },
-    tech: ["react", "postgresql", "jwt", "html"],
+    tech: ["react", "postgresql", "neon", "jwt", "html", "vscode", "copilot", "claude"],
     links: [
       ["page", "https://archivo-viajero.netlify.app/"],
       ["code", "https://github.com/MALR07/Destiny_Lore"],
@@ -227,15 +228,18 @@ export const PROJECTS = [
       es: ["Sitio rápido y estático con Astro", "Panel de administración con Netlify Functions", "Actualización de contenido sencilla para el equipo"],
       en: ["Fast static site with Astro", "Admin panel with Netlify Functions", "Easy content updates for the team"],
     },
-    tech: ["astro", "javascript", "netlifyFunctions", "css"],
+    tech: ["astro", "javascript", "netlifyFunctions", "css", "neon", "vscode", "copilot"],
     links: [["page", "https://comando-ocelot.netlify.app/"]],
   },
   {
     id: "PRJ-09",
     cats: ["web"], // categorías válidas: "web", "rpa", "ia"
     name: "Verbena Vice",
-    image: "/verbenavice.svg", // sin foto → se usa la portada por defecto (DEFAULT_COVER)
-    gallery: ["/verbenavice.svg"],
+    // PNG y no el SVG original: verbenavice.svg lleva dentro 4 imágenes de 4391×6216 px
+    // (~400 MB de RAM al pintarlo) y hacía que el navegador del móvil se colgara y cerrara.
+    image: "/projects/PRJ-09/verbenavice.png",
+    gallery: ["/projects/PRJ-09/verbenavice.png"],
+    fit: "contain", // es un logo: en la casilla se ve entero en vez de recortado
     live: "https://verbena-vice.netlify.app/",
     short: {
       es: "Web de presentación y preventa de la nueva camiseta de la Verbena de Bar Pepín 2027. Merchandising local.",
@@ -249,7 +253,7 @@ export const PROJECTS = [
       es: ["Sitio rápido y estático con Astro", "Presentación del producto", "Preventa para el público del bar", "Diseño original hecho sin IA"],
       en: ["Fast static site with Astro", "Product showcase", "Pre-sale for the bar's customers", "Original design made without AI"],
     },
-    tech: ["astro", "javascript", "netlifyFunctions", "css"],
+    tech: ["astro", "javascript", "netlifyFunctions", "css", "claude"],
     links: [["page", "https://verbena-vice.netlify.app/"]],
   },
 ];

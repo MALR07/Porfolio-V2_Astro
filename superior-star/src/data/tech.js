@@ -24,19 +24,24 @@ export const TECH = {
   postgresql: { label: "PostgreSQL", devicon: "devicon-postgresql-plain colored" },
   jwt: { label: "JWT", devicon: "devicon-javascript-plain colored" },
   netlifyFunctions: { label: "Netlify Functions", devicon: "devicon-netlify-plain colored" },
+  neon: { label: "Neon", img: "/icons/neon.svg" },
 
   // Automatización e IA
   powerAutomate: { label: "Power Automate", remote: `${HOMARR}/microsoft-power-automate.svg` },
   sharepoint: { label: "SharePoint", remote: `${HOMARR}/microsoft-sharepoint.svg` },
   excel: { label: "Excel", remote: `${HOMARR}/microsoft-excel.svg` },
-  n8n: { label: "n8n", remote: `${SIMPLE}/n8n` },
-  airtable: { label: "Airtable", remote: `${SIMPLE}/airtable` },
-  discord: { label: "Discord", remote: `${SIMPLE}/discord` },
-  gmail: { label: "Gmail", remote: `${SIMPLE}/gmail` },
+  // Copias locales (public/icons/, de homarr-labs/dashboard-icons): cdn.simpleicons.org fallaba
+  n8n: { label: "n8n", img: "/icons/n8n.svg" },
+  airtable: { label: "Airtable", img: "/icons/airtable.svg" },
+  discord: { label: "Discord", img: "/icons/discord.svg" },
+  gmail: { label: "Gmail", img: "/icons/gmail.svg" },
   chatgpt: { label: "ChatGPT", img: "/chatgpt.svg", inv: true },
+  claude: { label: "Claude", img: "/icons/claude.svg" },
+  copilot: { label: "GitHub Copilot", img: "/icons/github-copilot.svg", inv: true },
 
   // Herramientas
   github: { label: "GitHub", devicon: "devicon-github-original" },
+  vscode: { label: "VS Code", img: "/icons/vscode.svg" },
   docker: { label: "Docker", devicon: "devicon-docker-plain colored" },
   postman: { label: "Postman", devicon: "devicon-postman-plain colored" },
   netlify: { label: "Netlify", devicon: "devicon-netlify-plain colored" },
